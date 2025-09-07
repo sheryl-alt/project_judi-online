@@ -1,0 +1,319 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #2c2f3a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+header {
+  background: #1e2230;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+}
+
+.slide {
+  display: none;
+  min-height: calc(100vh - 60px);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  background-color: #2c2f3a;
+  box-sizing: border-box;
+}
+
+.slide.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* --- PERBAIKAN UNTUK SLIDE BERANDA (#beranda) --- */
+#beranda {
+  justify-content: flex-start; /* Ubah ke flex-start agar visual lebih di atas */
+  background-image: url('assets/background-slot-machine.png'); /* Pastikan path benar */
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+  padding-top: 80px; /* Jarak dari navbar */
+}
+
+.visual-section {
+  position: relative;
+  width: 100%;
+  height: auto; /* Biarkan tinggi menyesuaikan konten */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px; /* Jarak antara visual dan text-boxes-container */
+}
+
+.main-img { /* Gambar HP - INI YANG KITA UBAH */
+  max-width: 500px; /* Ukuran maksimum yang lebih besar */
+  width: 80%; /* Lebar relatif, sesuaikan jika perlu */
+  height: auto;
+  position: relative; /* Ubah ke relative agar tidak menimpa judul */
+  /* Hapus top, left, transform karena sekarang relative */
+  z-index: 2;
+  margin-top: 20px; /* Memberi jarak dari judul */
+}
+
+.judul-beranda {
+  position: relative; /* Ubah ke relative */
+  top: auto; /* Hapus posisi absolut */
+  left: auto;
+  width: 90%; /* Lebar untuk menampung kedua judul */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+
+.judul-beranda .judul-img.kiri {
+  max-width: 350px; /* Ukuran "Bahaya" */
+  width: 45%;
+  height: auto;
+  filter: drop-shadow(4px 4px 6px rgba(0,0,0,0.8));
+}
+
+.judul-beranda .judul-img.kanan {
+  max-width: 280px; /* Ukuran "Judi Online" */
+  width: 35%;
+  height: auto;
+  filter: drop-shadow(4px 4px 6px rgba(0,0,0,0.8));
+}
+
+.caption { /* Teks "Picu Ketergantungan Hingga Depresi" */
+  position: relative; /* Ubah ke relative */
+  bottom: auto; /* Hapus posisi absolut */
+  left: auto;
+  transform: none; /* Hapus transform */
+  font-size: 1.1em;
+  white-space: nowrap;
+  z-index: 3;
+  margin-top: 20px; /* Jarak dari gambar HP */
+}
+
+.text-boxes-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px; /* Jarak dari caption */
+}
+
+.text-box {
+  background: rgba(58, 63, 77, 0.8);
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 600px;
+  text-align: center;
+  z-index: 4;
+}
+
+.icon-question {
+  width: 80px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 5;
+}
+
+/* --- SLIDE BAHAYA (#bahaya) --- */
+#bahaya {
+  background-color: #3e3e50;
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+
+#bahaya .judul {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+#bahaya .judul-img.kiri {
+  max-width: 300px;
+  height: auto;
+  margin-right: 20px;
+}
+
+#bahaya .judul-img.kanan {
+  max-width: 200px;
+  height: auto;
+}
+
+.bahaya-content {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.icon-left {
+  width: 180px;
+  height: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.list-item {
+  background: #3a3f4d;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 1.1em;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+
+
+/* --- SLIDE CIRI-CIRI (#ciri) --- */
+#ciri {
+  background-color: #2b2b3a;
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+
+#ciri .judul {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+#ciri .judul-img.kiri, #ciri .judul-img.kanan {
+  max-width: 300px;
+  height: auto;
+  margin: 0 10px;
+}
+
+#ciri .list-item {
+  background: #3a3f4d;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  font-size: 1.1em;
+  width: 500px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  text-align: left;
+}
+
+
+
+.icon-warning {
+  width: 80px;
+  position: absolute;
+  top: 50px;
+  right: 50px;
+  z-index: 5;
+}
+
+/* --- SLIDE PENANGANAN (#penanganan) --- */
+#penanganan {
+  background-color: #3e3e50;
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+
+#penanganan .judul {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+#penanganan .judul-img.kiri, #penanganan .judul-img.kanan {
+  max-width: 350px;
+  height: auto;
+  margin: 0 10px;
+}
+
+#penanganan .intro {
+  background: rgba(58, 63, 77, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  max-width: 600px;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+#penanganan .list-item {
+  background: #3a3f4d;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  font-size: 1.1em;
+  width: 550px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  text-align: left;
+}
+
+
+
+.next-slide-button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: auto;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.list-item {
+  background: #3a3f4d;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex; /* Penting untuk menyusun ikon dan teks */
+  align-items: center; /* Pusatkan ikon dan teks secara vertikal */
+  font-size: 1.1em;
+  width: 300px; /* Lebar item list, sesuaikan */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  text-align: left; /* Sesuaikan jika ingin teks di tengah */
+  gap: 10px; /* Jarak antara ikon dan teks */
+}
+
+.list-item .list-icon { /* Gaya untuk gambar ikon bullet */
+  width: 25px; /* Sesuaikan ukuran ikon */
+  height: 25px;
+  flex-shrink: 0; /* Mencegah ikon menyusut jika teks terlalu panjang */
+  object-fit: contain; /* Memastikan gambar ikon tidak terdistorsi */
+}
+
+/* Untuk slide ciri-ciri dan penanganan, sesuaikan lebarnya */
+#ciri .list-item,
+#penanganan .list-item {
+    width: 500px; /* atau 550px untuk penanganan */
+}
